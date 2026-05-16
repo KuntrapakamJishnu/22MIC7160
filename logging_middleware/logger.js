@@ -5,19 +5,19 @@ let accessToken = null;
 
 async function getToken() {
     try {
-        console.log("🔑 getToken() called");
-        console.log("   ACCESS_TOKEN available:", process.env.ACCESS_TOKEN ? "YES" : "NO");
-        console.log("   EMAIL:", process.env.EMAIL || "UNDEFINED");
-        console.log("   CLIENT_ID:", process.env.CLIENT_ID || "UNDEFINED");
+        console.log(" getToken() called");
+        console.log(" ACCESS_TOKEN available:", process.env.ACCESS_TOKEN ? "YES" : "NO");
+        console.log(" EMAIL:", process.env.EMAIL || "UNDEFINED");
+        console.log(" CLIENT_ID:", process.env.CLIENT_ID || "UNDEFINED");
         
         // Use pre-generated token from .env if available
         if (process.env.ACCESS_TOKEN) {
             accessToken = process.env.ACCESS_TOKEN;
-            console.log("✅ Using pre-generated token from .env");
+            console.log("Using pre-generated token from .env");
             return accessToken;
         }
 
-        console.log("⚠️  No ACCESS_TOKEN, trying to authenticate...");
+        console.log("No ACCESS_TOKEN, trying to authenticate...");
         
         // Otherwise, generate a new token
         const credentials = {
@@ -29,7 +29,7 @@ async function getToken() {
             clientSecret: process.env.CLIENT_SECRET
         };
 
-        console.log("📤 Sending auth request with:", {
+        console.log("Sending auth request with:", {
             email: credentials.email ? "SET" : "EMPTY",
             name: credentials.name ? "SET" : "EMPTY",
             clientID: credentials.clientID ? "SET" : "EMPTY"
@@ -41,10 +41,10 @@ async function getToken() {
         );
 
         accessToken = response.data.access_token;
-        console.log("✅ Got token from auth endpoint");
+        console.log("Got token from auth endpoint");
         return accessToken;
     } catch (error) {
-        console.error("❌ Token Generation Error:", error.response?.data || error.message);
+        console.error("Token Generation Error:", error.response?.data || error.message);
         throw error;
     }
 }
